@@ -7,6 +7,8 @@
 
   var DATA = window.CLINIC_DATA;
   var STORAGE_KEY = "demoClinicSpecialty";
+  // Booking and contact form submissions are posted here (LeadConnector inbound webhook).
+  var WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/ZD2hjHFMLyQcbhrsI7zr/webhook-trigger/620547bf-d66b-4f6f-9d98-d9d4f911784d";
 
   /* ---------- Icons (Feather-style, 24x24 stroke) ---------- */
   var ICONS = {
@@ -579,6 +581,30 @@
     return !firstBad;
   }
 
+  /* ---------- Webhook ---------- */
+  // Fire-and-forget: the thank-you message shows even if the request fails.
+  function sendToWebhook(formType, fields) {
+    var c = clinic();
+    var parts = (fields.name || "").split(/\s+/);
+    var payload = {
+      form: formType,
+      first_name: parts[0] || "",
+      last_name: parts.slice(1).join(" "),
+      specialty: c.label,
+      clinic: c.name,
+      page_url: window.location.href,
+      submitted_at: new Date().toISOString()
+    };
+    Object.keys(fields).forEach(function (k) { payload[k] = fields[k]; });
+    if (!window.fetch) return;
+    fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(function (err) { console.warn("Webhook request failed", err); });
+  }
+
   function bindBooking() {
     var form = document.getElementById("booking-form");
     if (form) {
@@ -605,8 +631,10 @@
           service: form.service.value,
           date: form.date.value,
           time: form.time.value,
+          notes: form.notes.value.trim(),
           ref: state.key.slice(0, 3).toUpperCase() + "-" + Math.floor(100000 + Math.random() * 900000)
         };
+        sendToWebhook("booking", state.booking);
         render();
         document.querySelector(".form-layout").scrollIntoView({ behavior: "instant", block: "start" });
       });
@@ -627,6 +655,12 @@
           { id: "c-message", required: "Please write a short message." }
         ]);
         if (!ok) return;
+        sendToWebhook("contact", {
+          name: form.name.value.trim(),
+          phone: form.phone.value.trim(),
+          email: form.email.value.trim(),
+          message: form.message.value.trim()
+        });
         state.contactSent = true;
         render();
       });

@@ -18,4 +18,4 @@ You can link straight to one, e.g. `index.html?specialty=dental`.
 Copy one block in `js/data.js`, give it a new key (e.g. `physio`) and edit the content and theme colours.
 It shows up in the dropdown automatically. Icon names must match one in `ICONS` in `js/app.js`.
 
-Forms are demo-only. Nothing is sent anywhere; submitting shows a thank-you message.
+Booking and contact form submissions are POSTed as JSON to the LeadConnector webhook set in `WEBHOOK_URL` at the top of `js/app.js`, then a thank-you message is shown.
