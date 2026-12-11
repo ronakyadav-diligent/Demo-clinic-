@@ -6,10 +6,12 @@
  * the codebase needs to change; the dropdown, theme and all pages pick it up.
  *
  * Icons: use any name defined in ICONS in js/app.js.
+ * whatsappMessage: pre-filled text for the floating WhatsApp button.
  */
 window.CLINIC_DATA = {
   dermatology: {
     label: "Dermatology",
+    whatsappMessage: "Hi, I want to book a Dermatology appointment.",
     name: "Skin & Hair Clinic",
     logoIcon: "droplet",
     tagline: "Clinical dermatology, done right.",
@@ -80,6 +82,7 @@ window.CLINIC_DATA = {
 
   aesthetics: {
     label: "Aesthetics",
+    whatsappMessage: "Hi, I want to book an Aesthetics appointment.",
     name: "Aesthetic Clinic",
     logoIcon: "sparkle",
     tagline: "Natural results. Expert hands.",
@@ -150,6 +153,7 @@ window.CLINIC_DATA = {
 
   dental: {
     label: "Dental",
+    whatsappMessage: "Hi, I want to book a Dental appointment.",
     name: "Dental Care",
     logoIcon: "tooth",
     tagline: "Gentle dentistry for the whole family.",
@@ -220,6 +224,7 @@ window.CLINIC_DATA = {
 
   ivf: {
     label: "IVF",
+    whatsappMessage: "Hi, I want to book an IVF consultation.",
     name: "Fertility & IVF Centre",
     logoIcon: "heart",
     tagline: "Every journey to parenthood deserves hope.",
@@ -290,6 +295,7 @@ window.CLINIC_DATA = {
 
   eye: {
     label: "Eye Clinic",
+    whatsappMessage: "Hi, I want to book an Eye Clinic appointment.",
     name: "Eye Hospital",
     logoIcon: "eye",
     tagline: "Clear vision for every stage of life.",

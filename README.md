@@ -19,3 +19,5 @@ Copy one block in `js/data.js`, give it a new key (e.g. `physio`) and edit the c
 It shows up in the dropdown automatically. Icon names must match one in `ICONS` in `js/app.js`.
 
 Booking and contact form submissions are POSTed as JSON to the LeadConnector webhook set in `WEBHOOK_URL` at the top of `js/app.js`, then a thank-you message is shown.
+
+Every page has a floating WhatsApp button (bottom-right) that opens a chat with `WHATSAPP_NUMBER` (top of `js/app.js`). The pre-filled text comes from each specialty's `whatsappMessage` in `js/data.js` and changes with the selected specialty.

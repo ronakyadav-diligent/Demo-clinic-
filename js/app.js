@@ -9,6 +9,8 @@
   var STORAGE_KEY = "demoClinicSpecialty";
   // Booking and contact form submissions are posted here (LeadConnector inbound webhook).
   var WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/ZD2hjHFMLyQcbhrsI7zr/webhook-trigger/620547bf-d66b-4f6f-9d98-d9d4f911784d";
+  // Floating WhatsApp button opens a chat with this number (country code, digits only).
+  var WHATSAPP_NUMBER = "919718891435";
 
   /* ---------- Icons (Feather-style, 24x24 stroke) ---------- */
   var ICONS = {
@@ -67,6 +69,7 @@
 
   function telHref(phone) { return "tel:" + phone.replace(/[^\d+]/g, ""); }
   function waHref(phone) { return "https://wa.me/" + phone.replace(/\D/g, ""); }
+  function waMessageHref(phone, text) { return waHref(phone) + "?text=" + encodeURIComponent(text); }
 
   /* ---------- Specialty state ---------- */
   function readStored() {
@@ -687,6 +690,26 @@
     });
   }
 
+  /* ---------- Floating WhatsApp button ---------- */
+  var WHATSAPP_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C8.86 3 3.02 8.83 3.02 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A13 13 0 0 0 16.04 29C23.2 29 29.04 23.17 29.04 16S23.2 3 16.04 3zm0 23.8c-1.98 0-3.92-.53-5.61-1.53l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.76 10.76 0 0 1 5.24 16c0-5.95 4.85-10.79 10.8-10.79 5.94 0 10.78 4.84 10.78 10.79 0 5.95-4.84 10.8-10.78 10.8zm5.92-8.08c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.51-.16-.73.16-.22.32-.84 1.06-1.03 1.27-.19.22-.38.24-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.66.15-.14.32-.38.49-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.14 1.11-1.14 2.7 0 1.6 1.17 3.13 1.33 3.35.16.22 2.3 3.5 5.56 4.91.78.34 1.39.54 1.86.69.78.25 1.5.21 2.06.13.63-.09 1.92-.79 2.2-1.55.27-.76.27-1.41.19-1.55-.08-.13-.3-.21-.62-.37z"/></svg>';
+
+  // Lives outside the re-rendered mount points; only its link changes with the specialty.
+  function renderWhatsAppButton() {
+    var btn = document.getElementById("whatsapp-fab");
+    if (!btn) {
+      btn = document.createElement("a");
+      btn.id = "whatsapp-fab";
+      btn.className = "whatsapp-fab";
+      btn.target = "_blank";
+      btn.rel = "noopener";
+      btn.innerHTML = WHATSAPP_SVG;
+      document.body.appendChild(btn);
+    }
+    btn.href = waMessageHref(WHATSAPP_NUMBER, clinic().whatsappMessage);
+    btn.setAttribute("aria-label", "Chat on WhatsApp to book a " + clinic().label + " appointment");
+    btn.title = "Chat with us on WhatsApp";
+  }
+
   /* ---------- Render & events ---------- */
   function render(keepForm) {
     var saved = keepForm ? snapshotForm() : null;
@@ -694,6 +717,7 @@
     document.getElementById("site-header").innerHTML = renderHeader();
     document.getElementById("page").innerHTML = RENDERERS[currentPage]();
     document.getElementById("site-footer").innerHTML = renderFooter();
+    renderWhatsAppButton();
     bindChrome();
     if (currentPage === "book") bindBooking();
     if (currentPage === "contact") bindContact();
